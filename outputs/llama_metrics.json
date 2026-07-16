@@ -1,0 +1,10 @@
+{
+    "model": "llama",
+    "total_agents": 5,
+    "tool_calls": 2,
+    "successful_steps": 5,
+    "failed_steps": 0,
+    "total_execution_time": 0.494,
+    "final_action": "Retry Pipeline",
+    "execution_result": "Pipeline restarted successfully."
+}

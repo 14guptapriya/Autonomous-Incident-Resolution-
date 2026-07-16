@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "alert": "Database Connection Timeout"
+  },
+  {
+    "id": 2,
+    "alert": "Schema Validation Failed"
+  },
+  {
+    "id": 3,
+    "alert": "API Rate Limit Exceeded"
+  },
+  {
+    "id": 4,
+    "alert": "Authentication Failure"
+  },
+  {
+    "id": 5,
+    "alert": "Network Timeout"
+  },
+  {
+    "id": 6,
+    "alert": "Disk Space Full"
+  },
+  {
+    "id": 7,
+    "alert": "Memory Overflow"
+  },
+  {
+    "id": 8,
+    "alert": "Source File Missing"
+  }
+]

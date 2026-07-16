@@ -1,0 +1,57 @@
+{
+    "model": "qwen",
+    "summary": {
+        "total_agents": 5,
+        "tool_calls": 0,
+        "execution_time": 3.455,
+        "final_action": "Notify Engineer",
+        "execution_result": "Engineer notified regarding 'Network connectivity issues between the application and the database server (db-prod-01) caused the connection timeout and refusal.'."
+    },
+    "trajectory": [
+        {
+            "step": 1,
+            "agent": "Incident Classifier",
+            "tool": null,
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "Database",
+            "status": "Success",
+            "execution_time": 0.656
+        },
+        {
+            "step": 2,
+            "agent": "Log Analysis",
+            "tool": "read_logs",
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "\nERROR: Database Connection Timeout\nConnection Refused\nRetry Count: 2\nDatabase Server: db-prod-01\n",
+            "status": "success",
+            "execution_time": 0.0
+        },
+        {
+            "step": 3,
+            "agent": "Root Cause Analysis",
+            "tool": null,
+            "input": "\nERROR: Database Connection Timeout\nConnection Refused\nRetry Count: 2\nDatabase Server: db-prod-01\n",
+            "output": "Network connectivity issues between the application and the database server (db-prod-01) caused the connection timeout and refusal.",
+            "status": "Success",
+            "execution_time": 0.901
+        },
+        {
+            "step": 4,
+            "agent": "Recovery Planner",
+            "tool": null,
+            "input": "Network connectivity issues between the application and the database server (db-prod-01) caused the connection timeout and refusal.",
+            "output": "Notify Engineer",
+            "status": "Success",
+            "execution_time": 1.898
+        },
+        {
+            "step": 5,
+            "agent": "Execution Agent",
+            "tool": "<lambda>",
+            "input": "Notify Engineer",
+            "output": "Engineer notified regarding 'Network connectivity issues between the application and the database server (db-prod-01) caused the connection timeout and refusal.'.",
+            "status": "success",
+            "execution_time": 0.0
+        }
+    ]
+}

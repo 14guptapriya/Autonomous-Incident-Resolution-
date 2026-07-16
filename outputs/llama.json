@@ -1,0 +1,57 @@
+{
+    "model": "llama",
+    "summary": {
+        "total_agents": 5,
+        "tool_calls": 0,
+        "execution_time": 0.494,
+        "final_action": "Retry Pipeline",
+        "execution_result": "Pipeline restarted successfully."
+    },
+    "trajectory": [
+        {
+            "step": 1,
+            "agent": "Incident Classifier",
+            "tool": null,
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "Database",
+            "status": "Success",
+            "execution_time": 0.115
+        },
+        {
+            "step": 2,
+            "agent": "Log Analysis",
+            "tool": "read_logs",
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "\nERROR: Database Connection Timeout\nConnection Refused\nRetry Count: 2\nDatabase Server: db-prod-01\n",
+            "status": "success",
+            "execution_time": 0.0
+        },
+        {
+            "step": 3,
+            "agent": "Root Cause Analysis",
+            "tool": null,
+            "input": "\nERROR: Database Connection Timeout\nConnection Refused\nRetry Count: 2\nDatabase Server: db-prod-01\n",
+            "output": "Database Server Connection Issue, possibly due to db-prod-01 being unavailable or overloaded",
+            "status": "Success",
+            "execution_time": 0.23
+        },
+        {
+            "step": 4,
+            "agent": "Recovery Planner",
+            "tool": null,
+            "input": "Database Server Connection Issue, possibly due to db-prod-01 being unavailable or overloaded",
+            "output": "Retry Pipeline",
+            "status": "Success",
+            "execution_time": 0.149
+        },
+        {
+            "step": 5,
+            "agent": "Execution Agent",
+            "tool": "retry_pipeline",
+            "input": "Retry Pipeline",
+            "output": "Pipeline restarted successfully.",
+            "status": "success",
+            "execution_time": 0.0
+        }
+    ]
+}

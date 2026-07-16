@@ -1,0 +1,39 @@
+{
+    "model": "llama",
+    "incident_type": "Database",
+    "root_cause": "Connection issue between the application and the database, likely due to database server being down or unreachable.",
+    "recovery_plan": "Based on the root cause, I suggest the following best recovery action:\n\nRestart Service (specifically, the database server service)",
+    "execution_result": "Escalated for manual review.",
+    "trajectory": [
+        {
+            "agent": "Incident Classifier",
+            "tool": null,
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "Database"
+        },
+        {
+            "agent": "Log Analysis",
+            "tool": "read_logs",
+            "input": "\nALERT\n\nPipeline : Sales_ETL\n\nStatus : FAILED\n\nReason :\n\nDatabase Connection Timeout\n",
+            "output": "\nDatabase Timeout\n\nConnection Refused\n\nRetry Count : 2\n"
+        },
+        {
+            "agent": "Root Cause Analysis",
+            "tool": null,
+            "input": "\nDatabase Timeout\n\nConnection Refused\n\nRetry Count : 2\n",
+            "output": "Connection issue between the application and the database, likely due to database server being down or unreachable."
+        },
+        {
+            "agent": "Recovery Planner",
+            "tool": null,
+            "input": "Connection issue between the application and the database, likely due to database server being down or unreachable.",
+            "output": "Based on the root cause, I suggest the following best recovery action:\n\nRestart Service (specifically, the database server service)"
+        },
+        {
+            "agent": "Execution Agent",
+            "tool": "retry_pipeline / notify_engineer",
+            "input": "based on the root cause, i suggest the following best recovery action:\n\nrestart service (specifically, the database server service)",
+            "output": "Escalated for manual review."
+        }
+    ]
+}
